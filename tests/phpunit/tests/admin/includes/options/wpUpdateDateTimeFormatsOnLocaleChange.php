@@ -44,7 +44,14 @@ class Tests_Admin_Includes_Options_WpUpdateDateTimeFormatsOnLocaleChange extends
 		update_option( 'date_format', $old_date );
 		update_option( 'time_format', $old_time );
 
-		wp_update_date_time_formats_on_locale_change( $old_locale, $new_locale );
+		wp_update_date_time_formats_on_locale_change(
+			$old_locale,
+			$new_locale,
+			array(
+				'date_format' => $old_date,
+				'time_format' => $old_time,
+			)
+		);
 
 		$this->assertSame( $new_date, get_option( 'date_format' ), 'The date format is not correct.' );
 		$this->assertSame( $new_time, get_option( 'time_format' ), 'The time format is not correct.' );
@@ -71,8 +78,34 @@ class Tests_Admin_Includes_Options_WpUpdateDateTimeFormatsOnLocaleChange extends
 	/**
 	 * @ticket 36259
 	 */
+	public function test_should_preserve_date_format_selected_when_changing_locale() {
+		$previous_formats = array(
+			'date_format' => 'Y-m-d',
+			'time_format' => 'g:i a',
+		);
+
+		// The form saved the English date format alongside the language change.
+		update_option( 'date_format', 'F j, Y' );
+		update_option( 'time_format', 'g:i a' );
+
+		wp_update_date_time_formats_on_locale_change( 'en_US', 'de_DE', $previous_formats );
+
+		$this->assertSame( 'F j, Y', get_option( 'date_format' ), 'The newly selected date format should be preserved.' );
+		$this->assertSame( 'G:i', get_option( 'time_format' ), 'The existing default time format should be updated.' );
+	}
+
+	/**
+	 * @ticket 36259
+	 */
 	public function test_should_restore_translations_of_current_locale() {
-		wp_update_date_time_formats_on_locale_change( 'en_US', 'de_DE' );
+		wp_update_date_time_formats_on_locale_change(
+			'en_US',
+			'de_DE',
+			array(
+				'date_format' => 'F j, Y',
+				'time_format' => 'g:i a',
+			)
+		);
 
 		$this->assertSame( 'F j, Y', __( 'F j, Y' ) );
 	}
@@ -93,7 +126,14 @@ class Tests_Admin_Includes_Options_WpUpdateDateTimeFormatsOnLocaleChange extends
 		update_option( 'date_format', 'j \d\e F \d\e Y' );
 		update_option( 'time_format', 'H:i' );
 
-		wp_update_date_time_formats_on_locale_change( 'es_ES', 'en_US' );
+		wp_update_date_time_formats_on_locale_change(
+			'es_ES',
+			'en_US',
+			array(
+				'date_format' => 'j \d\e F \d\e Y',
+				'time_format' => 'H:i',
+			)
+		);
 
 		$this->assertSame( 'F j, Y', get_option( 'date_format' ), 'The date format is not correct.' );
 		$this->assertSame( 'g:i a', get_option( 'time_format' ), 'The time format is not correct.' );

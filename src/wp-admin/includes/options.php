@@ -142,14 +142,15 @@ function options_reading_blog_charset() {
  * Updates the date and time formats after the site language changes.
  *
  * A format is only updated when it still matches the default format of the
- * previous locale, so formats chosen by the user are kept.
+ * previous locale and was left unchanged when the settings were saved.
  *
  * @since 7.3.0
  *
- * @param string $old_locale The site locale before the change.
- * @param string $new_locale The site locale after the change.
+ * @param string   $old_locale       The site locale before the change.
+ * @param string   $new_locale       The site locale after the change.
+ * @param string[] $previous_formats Date and time formats before the settings were saved.
  */
-function wp_update_date_time_formats_on_locale_change( $old_locale, $new_locale ) {
+function wp_update_date_time_formats_on_locale_change( $old_locale, $new_locale, $previous_formats ) {
 	if ( $old_locale === $new_locale ) {
 		return;
 	}
@@ -174,7 +175,7 @@ function wp_update_date_time_formats_on_locale_change( $old_locale, $new_locale 
 	load_default_textdomain();
 
 	foreach ( $old_formats as $option => $old_format ) {
-		if ( get_option( $option ) === $old_format ) {
+		if ( $previous_formats[ $option ] === $old_format && get_option( $option ) === $old_format ) {
 			update_option( $option, $new_formats[ $option ] );
 		}
 	}
