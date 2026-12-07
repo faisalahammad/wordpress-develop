@@ -324,7 +324,13 @@ if ( 'update' === $action ) { // We are saving settings sent from a settings pag
 
 	if ( $options ) {
 		$user_language_old = get_user_locale();
-		$site_language_old = get_locale();
+		if ( 'general' === $option_page ) {
+			$site_language_old = get_locale();
+			$previous_formats  = array(
+				'date_format' => get_option( 'date_format' ),
+				'time_format' => get_option( 'time_format' ),
+			);
+		}
 
 		foreach ( $options as $option ) {
 			if ( $unregistered ) {
@@ -360,7 +366,7 @@ if ( 'update' === $action ) { // We are saving settings sent from a settings pag
 		unset( $GLOBALS['locale'] );
 
 		if ( 'general' === $option_page ) {
-			wp_update_date_time_formats_on_locale_change( $site_language_old, get_locale() );
+			wp_update_date_time_formats_on_locale_change( $site_language_old, get_locale(), $previous_formats );
 		}
 
 		$user_language_new = get_user_locale();
