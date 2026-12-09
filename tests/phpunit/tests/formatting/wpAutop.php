@@ -718,6 +718,19 @@ line 2<br/>
 				'input'    => '<pre><p></p></pre>',
 				'expected' => "<pre><p></p></pre>\n",
 			),
+			// The line break is removed, but the paragraph must still be closed.
+			'paragraph containing only a line break at the end' => array(
+				'input'    => "<p>test</p>\n<p><br></p>",
+				'expected' => "<p>test</p>\n<p></p>\n",
+			),
+			'paragraph containing only a self-closing line break' => array(
+				'input'    => "<p>test</p>\n<p><br /></p>",
+				'expected' => "<p>test</p>\n<p></p>\n",
+			),
+			'paragraph containing only inline markup'    => array(
+				'input'    => "<p>test</p>\n<p><em>emphasis</em></p>",
+				'expected' => "<p>test</p>\n<p><em>emphasis</em></p>\n",
+			),
 		);
 	}
 }
