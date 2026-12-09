@@ -3400,7 +3400,9 @@ function wp_update_comment_count_now( $post_id ) {
  * Counts are recomputed with wp_update_comment_count_now(), so they honor the
  * {@see 'default_excluded_comment_types'} filter. Call this once after changing
  * the excluded types, the same way flush_rewrite_rules() is called after
- * changing rewrite rules.
+ * changing rewrite rules. To stop excluding a type, for example when a plugin is
+ * deactivated, remove that filter callback first: it is still hooked at that
+ * point, so the recount would keep excluding the type.
  *
  * Each recount fires the `wp_update_comment_count` and `edit_post` hooks and is
  * written immediately, ignoring wp_defer_comment_counting(). A full recount on a
