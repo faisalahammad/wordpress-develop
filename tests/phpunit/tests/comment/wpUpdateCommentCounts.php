@@ -23,7 +23,7 @@ class Tests_Comment_wpUpdateCommentCounts extends WP_UnitTestCase {
 	}
 
 	/**
-	 * @ticket 65537
+	 * @ticket 66730
 	 */
 	public function test_returns_zero_when_there_is_nothing_to_recalculate(): void {
 		$this->assertSame( 0, wp_update_comment_counts( array() ) );
@@ -31,7 +31,7 @@ class Tests_Comment_wpUpdateCommentCounts extends WP_UnitTestCase {
 	}
 
 	/**
-	 * @ticket 65537
+	 * @ticket 66730
 	 */
 	public function test_recalculates_only_the_given_posts(): void {
 		$post_a = self::factory()->post->create();
@@ -61,7 +61,7 @@ class Tests_Comment_wpUpdateCommentCounts extends WP_UnitTestCase {
 	}
 
 	/**
-	 * @ticket 65537
+	 * @ticket 66730
 	 */
 	public function test_deduplicates_repeated_post_ids(): void {
 		$post_id = self::factory()->post->create();
@@ -80,7 +80,7 @@ class Tests_Comment_wpUpdateCommentCounts extends WP_UnitTestCase {
 	}
 
 	/**
-	 * @ticket 65537
+	 * @ticket 66730
 	 */
 	public function test_null_recalculates_all_posts_with_comments(): void {
 		$post_a = self::factory()->post->create();
@@ -110,7 +110,7 @@ class Tests_Comment_wpUpdateCommentCounts extends WP_UnitTestCase {
 	/**
 	 * Nonexistent, zero, and negative post IDs are skipped, not recounted.
 	 *
-	 * @ticket 65537
+	 * @ticket 66730
 	 */
 	public function test_invalid_post_ids_are_skipped(): void {
 		$post_id = self::factory()->post->create();
@@ -131,7 +131,7 @@ class Tests_Comment_wpUpdateCommentCounts extends WP_UnitTestCase {
 	 * An explicit ID for a post with no remaining comment rows forces a stale
 	 * stored count back to zero.
 	 *
-	 * @ticket 65537
+	 * @ticket 66730
 	 */
 	public function test_explicit_id_resets_stale_count_on_commentless_post(): void {
 		$post_id = self::factory()->post->create();
@@ -145,7 +145,7 @@ class Tests_Comment_wpUpdateCommentCounts extends WP_UnitTestCase {
 	 * The null path also visits posts with a nonzero stored count but no
 	 * remaining comment rows, which the comments table alone cannot reveal.
 	 *
-	 * @ticket 65537
+	 * @ticket 66730
 	 */
 	public function test_null_path_resets_stale_count_on_commentless_post(): void {
 		$post_id = self::factory()->post->create();
@@ -162,7 +162,7 @@ class Tests_Comment_wpUpdateCommentCounts extends WP_UnitTestCase {
 	 * the comment query cache key, so cached comment queries stay correct without a
 	 * last_changed bump.
 	 *
-	 * @ticket 65537
+	 * @ticket 66730
 	 */
 	public function test_recount_leaves_the_comment_query_cache_alone(): void {
 		$post_id = self::factory()->post->create();
@@ -203,7 +203,7 @@ class Tests_Comment_wpUpdateCommentCounts extends WP_UnitTestCase {
 	 * The keyset loop has to advance across batches, and a post that has both comments
 	 * and a stale nonzero count is only visited by the first pass.
 	 *
-	 * @ticket 65537
+	 * @ticket 66730
 	 */
 	public function test_recount_crosses_batch_boundaries(): void {
 		$post_ids = self::factory()->post->create_many( 5 );
@@ -242,7 +242,7 @@ class Tests_Comment_wpUpdateCommentCounts extends WP_UnitTestCase {
 	 * Posts found by only one of the two passes are all visited when their IDs
 	 * interleave and each pass spans several batches.
 	 *
-	 * @ticket 65537
+	 * @ticket 66730
 	 */
 	public function test_recount_visits_posts_from_both_passes_across_batches(): void {
 		$post_ids = self::factory()->post->create_many( 6 );
@@ -280,7 +280,7 @@ class Tests_Comment_wpUpdateCommentCounts extends WP_UnitTestCase {
 	 * The headline scenario: a type that joins the excluded set after comments
 	 * already exist must not keep inflating a previously stored count.
 	 *
-	 * @ticket 65537
+	 * @ticket 66730
 	 */
 	public function test_recalculation_drops_a_newly_excluded_type(): void {
 		$post_id = self::factory()->post->create();
